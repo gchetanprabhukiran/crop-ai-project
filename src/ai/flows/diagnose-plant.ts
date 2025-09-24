@@ -3,44 +3,13 @@
  * @fileOverview A plant problem diagnosis AI agent.
  *
  * - diagnosePlant - A function that handles the plant diagnosis process.
- * - DiagnosePlantInput - The input type for the diagnosePlant function.
- * - DiagnosePlantOutput - The return type for the diagnosePlant function.
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
-
-export const DiagnosePlantInputSchema = z.object({
-  photoDataUri: z
-    .string()
-    .describe(
-      "A photo of a plant, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
-    ),
-  description: z.string().describe('The user\'s description of the plant problem.'),
-});
-export type DiagnosePlantInput = z.infer<typeof DiagnosePlantInputSchema>;
-
-export const DiagnosePlantOutputSchema = z.object({
-  isPlant: z.boolean().describe('Whether or not the image appears to contain a plant.'),
-  isHealthy: z.boolean().describe('Whether or not the plant appears to be healthy.'),
-  diagnosis: z
-    .string()
-    .describe(
-      'The name of the disease or pest affecting the plant. "None" if healthy.'
-    ),
-  reasoning: z
-    .string()
-    .describe('A detailed explanation of why the AI reached this diagnosis, citing visual evidence from the photo and information from the user\'s description.'),
-  treatment: z
-    .array(z.string())
-    .describe(
-      'A list of actionable treatment steps to address the diagnosed issue. Provide at least 3 steps. "None" if healthy.'
-    ),
-});
-export type DiagnosePlantOutput = z.infer<typeof DiagnosePlantOutputSchema>;
+import { DiagnosePlantInputSchema, DiagnosePlantOutputSchema, type DiagnosePlantInput } from '@/lib/types';
 
 
-export async function diagnosePlant(input: DiagnosePlantInput): Promise<DiagnosePlantOutput> {
+export async function diagnosePlant(input: DiagnosePlantInput) {
   return diagnosePlantFlow(input);
 }
 

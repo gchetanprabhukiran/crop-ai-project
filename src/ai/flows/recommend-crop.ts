@@ -4,34 +4,12 @@
  * @fileOverview A Genkit flow for recommending a crop based on soil and weather data.
  *
  * - recommendCrop - A function that recommends a crop.
- * - RecommendCropInput - The input type for the recommendCrop function.
- * - RecommendCropOutput - The return type for the recommendCrop function.
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import { RecommendCropInputSchema, RecommendCropOutputSchema, type RecommendCropInput } from '@/lib/types';
 
-const RecommendCropInputSchema = z.object({
-  N: z.number().describe('Nitrogen content in the soil.'),
-  P: z.number().describe('Phosphorus content in the soil.'),
-  K: z.number().describe('Potassium content in the soil.'),
-  temperature: z.number().describe('Temperature in Celsius.'),
-  humidity: z.number().describe('Relative humidity percentage.'),
-  ph: z.number().describe('The pH value of the soil.'),
-  rainfall: z.number().describe('Rainfall in mm.'),
-  location: z.string().describe('The geographical location (e.g., state in India).'),
-});
-export type RecommendCropInput = z.infer<typeof RecommendCropInputSchema>;
-
-const RecommendCropOutputSchema = z.object({
-  recommendedCrop: z.string().describe('The single best crop to grow based on the inputs.'),
-  reasoning: z
-    .string()
-    .describe('A detailed explanation for why this crop is recommended, considering all the input factors.'),
-});
-export type RecommendCropOutput = z.infer<typeof RecommendCropOutputSchema>;
-
-export async function recommendCrop(input: RecommendCropInput): Promise<RecommendCropOutput> {
+export async function recommendCrop(input: RecommendCropInput) {
   return recommendCropFlow(input);
 }
 
