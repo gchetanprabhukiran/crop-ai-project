@@ -39,20 +39,6 @@ export default function Dashboard() {
     document.getElementById('yield-form')?.scrollIntoView({ behavior: 'smooth' });
   }
 
-  // Set active link on mount
-  useEffect(() => {
-    const navItems = document.querySelectorAll('[data-active]');
-    navItems.forEach(item => {
-        if(item.getAttribute('href') === window.location.pathname) {
-            item.setAttribute('data-active', 'true');
-            item.classList.add('bg-sidebar-accent', 'text-sidebar-accent-foreground');
-        } else {
-            item.setAttribute('data-active', 'false');
-            item.classList.remove('bg-sidebar-accent', 'text-sidebar-accent-foreground');
-        }
-    });
-  }, []);
-
   return (
     <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
       <aside className="hidden border-r bg-sidebar text-sidebar-foreground md:block">

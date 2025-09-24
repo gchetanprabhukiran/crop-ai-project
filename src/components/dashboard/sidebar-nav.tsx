@@ -1,10 +1,13 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Home, LineChart, Package, Leaf, Users, CloudSun, Bug } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 const navItems = [
-  { href: '/', icon: Home, label: 'Dashboard', active: false },
-  { href: '/pest-diagnosis', icon: Bug, label: 'Pest Diagnosis', active: true },
+  { href: '/', icon: Home, label: 'Dashboard' },
+  { href: '/pest-diagnosis', icon: Bug, label: 'Pest Diagnosis' },
   { href: '/weather', icon: CloudSun, label: 'Weather' },
   { href: '#', icon: LineChart, label: 'Analytics' },
   { href: '#', icon: Package, label: 'Farms', badge: 3 },
@@ -12,12 +15,7 @@ const navItems = [
 ];
 
 export function SidebarNav() {
-  // Set the current page to active
-  const updatedNavItems = navItems.map(item => ({
-    ...item,
-    active: typeof window !== 'undefined' ? window.location.pathname === item.href : item.active
-  }));
-
+  const pathname = usePathname();
 
   return (
     <div className="flex h-full max-h-screen flex-col gap-2">
@@ -29,11 +27,11 @@ export function SidebarNav() {
       </div>
       <div className="flex-1">
         <nav className="grid items-start px-2 text-sm font-medium lg:px-4">
-          {updatedNavItems.map((item) => (
+          {navItems.map((item) => (
             <Link
               key={item.label}
               href={item.href}
-              className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sidebar-foreground/80 transition-all hover:bg-sidebar-accent hover:text-sidebar-accent-foreground ${item.active ? 'bg-sidebar-accent text-sidebar-accent-foreground' : ''}`}
+              className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sidebar-foreground/80 transition-all hover:bg-sidebar-accent hover:text-sidebar-accent-foreground ${pathname === item.href ? 'bg-sidebar-accent text-sidebar-accent-foreground' : ''}`}
             >
               <item.icon className="h-4 w-4" />
               {item.label}
