@@ -20,36 +20,31 @@ export default function LoginPage() {
   const router = useRouter();
 
   useEffect(() => {
-    if (user) {
+    if (!isUserLoading && user) {
       router.push('/');
     }
-  }, [user, router]);
+  }, [user, isUserLoading, router]);
 
   const handleEmailSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!auth) return;
     setIsSigningIn(true);
     setError(null);
     try {
-      if (auth) {
-        initiateEmailSignIn(auth, email, password);
-      }
+      await initiateEmailSignIn(auth, email, password);
     } catch (err: any) {
       setError(err.message);
+      setIsSigningIn(false);
     }
   };
 
   const handleGoogleSignIn = async () => {
+    if (!auth) return;
     setIsSigningIn(true);
     setError(null);
-    try {
-      if (auth) {
-        initiateGoogleSignIn(auth);
-      }
-    } catch (err: any) {
-      setError(err.message);
-    }
+    initiateGoogleSignIn(auth);
   };
-
+  
   if (isUserLoading || user) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
@@ -79,6 +74,7 @@ export default function LoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                disabled={isSigningIn}
               />
             </div>
             <div className="space-y-2">
@@ -89,6 +85,7 @@ export default function LoginPage() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                disabled={isSigningIn}
               />
             </div>
             {error && <p className="text-sm text-destructive">{error}</p>}
@@ -106,6 +103,7 @@ export default function LoginPage() {
             </div>
           </div>
           <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isSigningIn}>
+             {isSigningIn && location.search.includes('google') && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             <svg className="mr-2 h-4 w-4" viewBox="0 0 48 48">
               <path
                 fill="#EA4335"

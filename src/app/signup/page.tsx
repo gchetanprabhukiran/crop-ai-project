@@ -20,21 +20,21 @@ export default function SignUpPage() {
   const router = useRouter();
 
   useEffect(() => {
-    if (user) {
+    if (!isUserLoading && user) {
       router.push('/');
     }
-  }, [user, router]);
+  }, [user, isUserLoading, router]);
 
   const handleEmailSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!auth) return;
     setIsSigningUp(true);
     setError(null);
     try {
-      if (auth) {
-        initiateEmailSignUp(auth, email, password);
-      }
+      await initiateEmailSignUp(auth, email, password);
     } catch (err: any) {
       setError(err.message);
+      setIsSigningUp(false);
     }
   };
 
@@ -67,6 +67,7 @@ export default function SignUpPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                disabled={isSigningUp}
               />
             </div>
             <div className="space-y-2">
@@ -77,6 +78,7 @@ export default function SignUpPage() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                disabled={isSigningUp}
               />
             </div>
             {error && <p className="text-sm text-destructive">{error}</p>}
