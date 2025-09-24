@@ -1,0 +1,401 @@
+{
+  "entities": {
+    "Crop": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Crop",
+      "type": "object",
+      "description": "Represents a specific crop being grown.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Crop entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the crop (e.g., Corn, Wheat, Soybeans)."
+        },
+        "cropType": {
+          "type": "string",
+          "description": "Category or type of crop (e.g., Grain, Vegetable, Fruit)."
+        },
+        "plantingDate": {
+          "type": "string",
+          "description": "Date when the crop was planted.",
+          "format": "date-time"
+        },
+        "harvestDate": {
+          "type": "string",
+          "description": "Expected or actual harvest date.",
+          "format": "date-time"
+        },
+        "fieldId": {
+          "type": "string",
+          "description": "Reference to Field. (Relationship: Field 1:N Crop)"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "cropType",
+        "plantingDate",
+        "fieldId"
+      ]
+    },
+    "Field": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Field",
+      "type": "object",
+      "description": "Represents a specific agricultural field.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Field entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name or identifier of the field (e.g., 'Field A', 'North Pasture')."
+        },
+        "location": {
+          "type": "string",
+          "description": "Geographic location of the field (e.g., coordinates or address)."
+        },
+        "size": {
+          "type": "number",
+          "description": "Size of the field in acres or hectares."
+        },
+        "soilTypeId": {
+          "type": "string",
+          "description": "Reference to SoilType. (Relationship: Field 1:1 SoilType)"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N Field)"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "location",
+        "size",
+        "soilTypeId",
+        "userId"
+      ]
+    },
+    "SoilType": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "SoilType",
+      "type": "object",
+      "description": "Represents different types of soil.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the SoilType entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the soil type (e.g., 'Loam', 'Sandy', 'Clay')."
+        },
+        "composition": {
+          "type": "string",
+          "description": "Detailed composition of the soil type (e.g., percentage of sand, silt, clay)."
+        },
+        "phLevel": {
+          "type": "number",
+          "description": "pH level of the soil."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "composition",
+        "phLevel"
+      ]
+    },
+    "Weather": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Weather",
+      "type": "object",
+      "description": "Stores historical or forecasted weather data.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Weather entity."
+        },
+        "date": {
+          "type": "string",
+          "description": "Date for which the weather data is recorded.",
+          "format": "date-time"
+        },
+        "temperature": {
+          "type": "number",
+          "description": "Temperature in Celsius or Fahrenheit."
+        },
+        "precipitation": {
+          "type": "number",
+          "description": "Amount of precipitation in millimeters or inches."
+        },
+        "humidity": {
+          "type": "number",
+          "description": "Relative humidity as a percentage."
+        },
+        "fieldId": {
+          "type": "string",
+          "description": "Reference to Field. (Relationship: Field 1:N Weather)"
+        }
+      },
+      "required": [
+        "id",
+        "date",
+        "temperature",
+        "precipitation",
+        "humidity",
+        "fieldId"
+      ]
+    },
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Stores user profile information.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "User's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "User's last name."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address.",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string",
+          "description": "User's phone number."
+        },
+        "languagePreference": {
+          "type": "string",
+          "description": "User's preferred language for the application."
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "email"
+      ]
+    },
+    "Recommendation": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Recommendation",
+      "type": "object",
+      "description": "Stores personalized recommendations for farmers.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Recommendation entity."
+        },
+        "date": {
+          "type": "string",
+          "description": "Date when the recommendation was generated.",
+          "format": "date-time"
+        },
+        "type": {
+          "type": "string",
+          "description": "Type of recommendation (e.g., 'Irrigation', 'Fertilization', 'Pest Control')."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the recommendation."
+        },
+        "cropId": {
+          "type": "string",
+          "description": "Reference to Crop. (Relationship: Crop 1:N Recommendation)"
+        }
+      },
+      "required": [
+        "id",
+        "date",
+        "type",
+        "description",
+        "cropId"
+      ]
+    },
+    "YieldPrediction": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "YieldPrediction",
+      "type": "object",
+      "description": "Stores predicted crop yield data.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the YieldPrediction entity."
+        },
+        "date": {
+          "type": "string",
+          "description": "Date when the prediction was made.",
+          "format": "date-time"
+        },
+        "predictedYield": {
+          "type": "number",
+          "description": "Predicted crop yield (e.g., in bushels per acre)."
+        },
+        "confidence": {
+          "type": "number",
+          "description": "Confidence level of the prediction (as a percentage)."
+        },
+        "cropId": {
+          "type": "string",
+          "description": "Reference to Crop. (Relationship: Crop 1:N YieldPrediction)"
+        }
+      },
+      "required": [
+        "id",
+        "date",
+        "predictedYield",
+        "cropId"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile information.  This is the root for all user-owned data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/fields/{fieldId}",
+        "definition": {
+          "entityName": "Field",
+          "schema": {
+            "$ref": "#/backend/entities/Field"
+          },
+          "description": "Represents a specific agricultural field owned by a user. Includes denormalized 'userId' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "fieldId",
+              "description": "The unique identifier for the field."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/fields/{fieldId}/crops/{cropId}",
+        "definition": {
+          "entityName": "Crop",
+          "schema": {
+            "$ref": "#/backend/entities/Crop"
+          },
+          "description": "Represents a specific crop being grown in a field. The `fieldId` from the parent document is included to ensure integrity. The `userId` is implicitly known from the path.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "fieldId",
+              "description": "The unique identifier for the field."
+            },
+            {
+              "name": "cropId",
+              "description": "The unique identifier for the crop."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/fields/{fieldId}/weather/{weatherId}",
+        "definition": {
+          "entityName": "Weather",
+          "schema": {
+            "$ref": "#/backend/entities/Weather"
+          },
+          "description": "Stores historical or forecasted weather data for a specific field. The `fieldId` from the parent document is included to ensure integrity. The `userId` is implicitly known from the path.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "fieldId",
+              "description": "The unique identifier for the field."
+            },
+            {
+              "name": "weatherId",
+              "description": "The unique identifier for the weather data."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/fields/{fieldId}/recommendations/{recommendationId}",
+        "definition": {
+          "entityName": "Recommendation",
+          "schema": {
+            "$ref": "#/backend/entities/Recommendation"
+          },
+          "description": "Stores personalized recommendations for a specific crop in a field. The `fieldId` from the parent document is included to ensure integrity. The `userId` is implicitly known from the path.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "fieldId",
+              "description": "The unique identifier for the field."
+            },
+            {
+              "name": "recommendationId",
+              "description": "The unique identifier for the recommendation."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/soil_types/{soilTypeId}",
+        "definition": {
+          "entityName": "SoilType",
+          "schema": {
+            "$ref": "#/backend/entities/SoilType"
+          },
+          "description": "Stores different types of soil.  This is a global collection.",
+          "params": [
+            {
+              "name": "soilTypeId",
+              "description": "The unique identifier for the soil type."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to ensure Authorization Independence, clarity, and scalability. User-owned data is nested under the `/users/{userId}` path, providing clear ownership and simplifying security rules. The `Field` documents are stored under `/users/{userId}/fields/{fieldId}`, and related data such as `Crop`, `Weather`, and `Recommendation` documents are stored as subcollections under the `Field` document. This structure establishes a clear ownership hierarchy, facilitating simple and robust security rules. For example, to ensure only the owner of a field can access its crops, the `fieldId` is included inside of the crop. This ensures that access control can be enforced at the Crop level.\n\nTo further enhance security and avoid `get()` calls in rules, the `userId` is denormalized into the `Field` documents. This enables direct validation of ownership without needing to traverse up the data hierarchy. The structure promotes homogeneous security postures by segregating data based on access needs (private user data under `/users/{userId}`).\n\nThis design supports QAPs (Queries are not Filters) by ensuring that listing operations can be securely performed at each level of the hierarchy, without requiring complex filtering based on authorization context. Rules can efficiently validate that the user has access to the requested data based on the path structure and the denormalized `userId` field. The design also facilitates maintaining invariants such as ownership by making it explicit in the data structure and enforceable through security rules."
+  }
+}

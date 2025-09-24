@@ -1,0 +1,185 @@
+/**
+ * @fileoverview Firestore Security Rules for the agricultural application.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a strict user-ownership model for all data nested under the /users/{userId} path.
+ * Each user has full control over their profile and associated data (fields, crops, weather data, and recommendations).
+ * Data integrity is maintained by validating relationships between documents.
+ *
+ * Data Structure:
+ * - /users/{userId}: Stores user profile information.
+ * - /users/{userId}/fields/{fieldId}: Stores field information, owned by the user. Includes a denormalized `userId` field.
+ * - /users/{userId}/fields/{fieldId}/crops/{cropId}: Stores crop information for a field, owned by the user.
+ * - /users/{userId}/fields/{fieldId}/weather/{weatherId}: Stores weather data for a field, owned by the user.
+ * - /users/{userId}/fields/{fieldId}/recommendations/{recommendationId}: Stores recommendations for a field, owned by the user.
+ * - /soil_types/{soilTypeId}: Stores soil type information. This collection is publicly readable.
+ *
+ * Key Security Decisions:
+ * - User listing is disallowed.
+ * - All write operations under /users/{userId} require authentication and ownership validation.
+ * - Public read access is granted to the /soil_types collection.
+ *
+ * Denormalization for Authorization:
+ * - The `Field` documents include a denormalized `userId` field to allow direct validation of ownership without needing to traverse up the data hierarchy.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Allows a user to manage their own profile.
+     * @path /users/{userId}
+     * @allow (create) - Authenticated user can create their own profile if the userId matches their auth.uid.
+     * @allow (get, update, delete) - Authenticated user can get, update, or delete their own profile.
+     * @deny (create) - An unauthenticated user cannot create a profile.
+     * @deny (update, delete) - A different user cannot update or delete another user's profile.
+     * @principle Enforces document ownership for writes.
+     */
+    match /users/{userId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(userId) {
+        return isSignedIn() && request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Allows a user to manage their own fields.
+     * @path /users/{userId}/fields/{fieldId}
+     * @allow (create) - Authenticated user can create a field under their profile.
+     * @allow (get, list, update, delete) - Authenticated user can get, list, update, or delete their own fields.
+     * @deny (create, update, delete) - A different user cannot create, update, or delete another user's fields.
+     * @principle Enforces document ownership for writes and validates parent-child relationships.
+     */
+    match /users/{userId}/fields/{fieldId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(userId) {
+        return isSignedIn() && request.auth.uid == userId;
+      }
+
+        function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
+
+       /**
+        * @description Allows a user to manage crops for their fields.
+        * @path /users/{userId}/fields/{fieldId}/crops/{cropId}
+        * @allow (create) - Authenticated user can create a crop under their field.
+        * @allow (get, list, update, delete) - Authenticated user can get, list, update, or delete their own crops.
+        * @deny (create, update, delete) - A different user cannot create, update, or delete another user's crops.
+        * @principle Enforces document ownership for writes and validates parent-child relationships.
+        */
+      match /crops/{cropId} {
+        function isSignedIn() {
+          return request.auth != null;
+        }
+
+        function isOwner(userId) {
+          return isSignedIn() && request.auth.uid == userId;
+        }
+
+        function isExistingOwner(userId) {
+            return isOwner(userId) && resource != null;
+        }
+
+
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && get(/databases/$(database)/documents/users/$(userId)/fields/$(fieldId)).data.userId == userId && request.resource.data.fieldId == fieldId;
+        allow update: if isExistingOwner(userId) && get(/databases/$(database)/documents/users/$(userId)/fields/$(fieldId)).data.userId == userId && request.resource.data.fieldId == fieldId;
+        allow delete: if isExistingOwner(userId) && get(/databases/$(database)/documents/users/$(userId)/fields/$(fieldId)).data.userId == userId;
+      }
+
+      /**
+       * @description Allows a user to manage weather data for their fields.
+       * @path /users/{userId}/fields/{fieldId}/weather/{weatherId}
+       * @allow (create) - Authenticated user can create weather data under their field.
+       * @allow (get, list, update, delete) - Authenticated user can get, list, update, or delete their own weather data.
+       * @deny (create, update, delete) - A different user cannot create, update, or delete another user's weather data.
+       * @principle Enforces document ownership for writes and validates parent-child relationships.
+       */
+      match /weather/{weatherId} {
+        function isSignedIn() {
+          return request.auth != null;
+        }
+
+        function isOwner(userId) {
+          return isSignedIn() && request.auth.uid == userId;
+        }
+
+        function isExistingOwner(userId) {
+            return isOwner(userId) && resource != null;
+        }
+
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && get(/databases/$(database)/documents/users/$(userId)/fields/$(fieldId)).data.userId == userId && request.resource.data.fieldId == fieldId;
+        allow update: if isExistingOwner(userId) && get(/databases/$(database)/documents/users/$(userId)/fields/$(fieldId)).data.userId == userId && request.resource.data.fieldId == fieldId;
+        allow delete: if isExistingOwner(userId) && get(/databases/$(database)/documents/users/$(userId)/fields/$(fieldId)).data.userId == userId;
+      }
+
+       /**
+        * @description Allows a user to manage recommendations for their fields.
+        * @path /users/{userId}/fields/{fieldId}/recommendations/{recommendationId}
+        * @allow (create) - Authenticated user can create a recommendation under their field.
+        * @allow (get, list, update, delete) - Authenticated user can get, list, update, or delete their own recommendations.
+        * @deny (create, update, delete) - A different user cannot create, update, or delete another user's recommendations.
+        * @principle Enforces document ownership for writes and validates parent-child relationships.
+        */
+      match /recommendations/{recommendationId} {
+        function isSignedIn() {
+          return request.auth != null;
+        }
+
+        function isOwner(userId) {
+          return isSignedIn() && request.auth.uid == userId;
+        }
+
+        function isExistingOwner(userId) {
+            return isOwner(userId) && resource != null;
+        }
+
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && get(/databases/$(database)/documents/users/$(userId)/fields/$(fieldId)).data.userId == userId && request.resource.data.fieldId == fieldId;
+        allow update: if isExistingOwner(userId) && get(/databases/$(database)/documents/users/$(userId)/fields/$(fieldId)).data.userId == userId && request.resource.data.fieldId == fieldId;
+        allow delete: if isExistingOwner(userId) && get(/databases/$(database)/documents/users/$(userId)/fields/$(fieldId)).data.userId == userId;
+      }
+    }
+
+    /**
+     * @description Allows anyone to read soil type information, but restricts writes.
+     * @path /soil_types/{soilTypeId}
+     * @allow (get, list) - Any user (authenticated or unauthenticated) can read soil type information.
+     * @deny (create, update, delete) - No user can create, update, or delete soil type information.
+     * @principle Provides public read access and restricts all write access.
+     */
+    match /soil_types/{soilTypeId} {
+      allow get, list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}
