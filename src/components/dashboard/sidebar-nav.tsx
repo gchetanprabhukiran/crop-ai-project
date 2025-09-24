@@ -1,9 +1,10 @@
 import Link from 'next/link';
-import { Home, LineChart, Package, Leaf, Users } from 'lucide-react';
+import { Home, LineChart, Package, Leaf, Users, CloudSun } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 const navItems = [
-  { href: '#', icon: Home, label: 'Dashboard', active: true },
+  { href: '/', icon: Home, label: 'Dashboard', active: true },
+  { href: '/weather', icon: CloudSun, label: 'Weather' },
   { href: '#', icon: LineChart, label: 'Analytics' },
   { href: '#', icon: Package, label: 'Farms', badge: 3 },
   { href: '#', icon: Users, label: 'Team' },
