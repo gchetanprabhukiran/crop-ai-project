@@ -1,16 +1,17 @@
 import type { CropRecommendationOutput } from '@/ai/flows/generate-crop-recommendations';
-import type { ExplainYieldPredictionOutput } from '@/ai/flows/explain-yield-prediction';
 
 export interface FormData {
-  cropType: string;
+  N: number;
+  P: number;
+  K: number;
+  temperature: number;
+  humidity: number;
+  ph: number;
+  rainfall: number;
   location: string;
-  predictedYield: number;
-  weatherData: string;
-  soilMetrics: string;
-  historicalData: string;
 }
 
 export interface AiData {
   recommendations: CropRecommendationOutput;
-  explanation: ExplainYieldPredictionOutput;
+  explanation: { explanation: string };
 }
