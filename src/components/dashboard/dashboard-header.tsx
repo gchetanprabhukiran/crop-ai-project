@@ -83,7 +83,7 @@ export function DashboardHeader() {
               <DropdownMenuContent align="end">
                 <DropdownMenuLabel>
                   <div className="flex flex-col">
-                    <span className="text-sm font-medium">{user.displayName}</span>
+                    <span className="text-sm font-medium">{user.displayName ?? 'Anonymous User'}</span>
                     <span className="text-xs text-muted-foreground">{user.email}</span>
                   </div>
                 </DropdownMenuLabel>

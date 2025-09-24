@@ -35,8 +35,6 @@ export default function SignUpPage() {
       }
     } catch (err: any) {
       setError(err.message);
-    } finally {
-      // Non-blocking, so no setIsSigningUp(false);
     }
   };
 

@@ -35,9 +35,6 @@ export default function LoginPage() {
       }
     } catch (err: any) {
       setError(err.message);
-    } finally {
-      // In a non-blocking flow, we don't set loading to false here.
-      // We rely on the onAuthStateChanged listener.
     }
   };
 
