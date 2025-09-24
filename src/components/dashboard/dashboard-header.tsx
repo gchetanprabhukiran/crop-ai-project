@@ -38,8 +38,9 @@ export function DashboardHeader() {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="en">English</SelectItem>
-            <SelectItem value="es">Español</SelectItem>
+            <SelectItem value="te">తెలుగు</SelectItem>
             <SelectItem value="hi">हिन्दी</SelectItem>
+            <SelectItem value="bn">বাংলা</SelectItem>
           </SelectContent>
         </Select>
         <div className="flex items-center gap-3">
