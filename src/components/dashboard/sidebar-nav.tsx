@@ -6,7 +6,7 @@ import { Home, LineChart, Package, Leaf, Users, CloudSun, Bug } from 'lucide-rea
 import { Badge } from '@/components/ui/badge';
 
 const navItems = [
-  { href: '/', icon: Home, label: 'Dashboard' },
+  { href: '/', icon: Home, label: 'Crop Recommendation' },
   { href: '/pest-diagnosis', icon: Bug, label: 'Pest Diagnosis' },
   { href: '/weather', icon: CloudSun, label: 'Weather' },
   { href: '#', icon: LineChart, label: 'Analytics' },
