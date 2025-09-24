@@ -1,4 +1,4 @@
-import type { CropRecommendationOutput } from '@/ai/flows/generate-crop-recommendations';
+import type { RecommendCropOutput } from '@/ai/flows/recommend-crop';
 
 export interface FormData {
   N: number;
@@ -11,7 +11,4 @@ export interface FormData {
   location: string;
 }
 
-export interface AiData {
-  recommendations: CropRecommendationOutput;
-  explanation: { explanation: string };
-}
+export type AiData = RecommendCropOutput;

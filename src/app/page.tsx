@@ -22,7 +22,6 @@ export default function Dashboard() {
     setAiData(null); // Clear previous results
     
     startTransition(async () => {
-      // @ts-ignore
       const result = await getAiInsights(data);
       if (result.error) {
         toast({
@@ -31,7 +30,6 @@ export default function Dashboard() {
           description: result.error,
         });
       } else if (result.data) {
-        // @ts-ignore
         setAiData(result.data);
       }
     });
@@ -58,7 +56,6 @@ export default function Dashboard() {
           {isPending && <LoadingState />}
           
           {aiData && (
-            // @ts-ignore
             <InsightDisplay data={aiData} />
           )}
 
@@ -73,13 +70,8 @@ export default function Dashboard() {
 
 function LoadingState() {
     return (
-        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
-            <div className="lg:col-span-2 space-y-8">
-                <Skeleton className="h-[250px] w-full rounded-lg" />
-            </div>
-            <div className="space-y-6">
-                <Skeleton className="h-[350px] w-full rounded-lg" />
-            </div>
+        <div className="mt-8 space-y-8">
+            <Skeleton className="h-[250px] w-full rounded-lg" />
         </div>
     );
 }
