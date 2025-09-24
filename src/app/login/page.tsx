@@ -6,9 +6,9 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth, useUser } from '@/firebase';
-import { initiateEmailSignIn, initiateGoogleSignIn } from '@/firebase/non-blocking-login';
 import { Leaf, Loader2 } from 'lucide-react';
 import Link from 'next/link';
+import { signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -31,7 +31,8 @@ export default function LoginPage() {
     setIsSigningIn(true);
     setError(null);
     try {
-      await initiateEmailSignIn(auth, email, password);
+      await signInWithEmailAndPassword(auth, email, password);
+      // The useEffect will handle the redirect on user state change.
     } catch (err: any) {
       setError(err.message);
       setIsSigningIn(false);
@@ -42,9 +43,19 @@ export default function LoginPage() {
     if (!auth) return;
     setIsSigningIn(true);
     setError(null);
-    initiateGoogleSignIn(auth);
+    const provider = new GoogleAuthProvider();
+    try {
+      await signInWithPopup(auth, provider);
+      // The useEffect will handle the redirect on user state change.
+    } catch (err: any) {
+      if (err.code !== 'auth/popup-closed-by-user') {
+        setError(err.message);
+      }
+      setIsSigningIn(false);
+    }
   };
   
+  // Render a loader while checking for user state, or if the user exists (pre-redirect)
   if (isUserLoading || user) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
@@ -103,7 +114,7 @@ export default function LoginPage() {
             </div>
           </div>
           <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isSigningIn}>
-             {isSigningIn && location.search.includes('google') && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+             {isSigningIn && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             <svg className="mr-2 h-4 w-4" viewBox="0 0 48 48">
               <path
                 fill="#EA4335"

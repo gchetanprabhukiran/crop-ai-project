@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth, useUser } from '@/firebase';
-import { initiateEmailSignUp } from '@/firebase/non-blocking-login';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { Leaf, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -31,7 +31,8 @@ export default function SignUpPage() {
     setIsSigningUp(true);
     setError(null);
     try {
-      await initiateEmailSignUp(auth, email, password);
+      await createUserWithEmailAndPassword(auth, email, password);
+      // The useEffect will handle the redirect on user state change.
     } catch (err: any) {
       setError(err.message);
       setIsSigningUp(false);
@@ -79,6 +80,7 @@ export default function SignUpPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={isSigningUp}
+                minLength={6}
               />
             </div>
             {error && <p className="text-sm text-destructive">{error}</p>}
