@@ -2,11 +2,10 @@
 
 import { recommendCrop } from '@/ai/flows/recommend-crop';
 import { diagnosePlant } from '@/ai/flows/diagnose-plant';
-import type { FormData, AiData, DiagnosePlantInput, DiagnosePlantOutput } from '@/lib/types';
 
 export async function getAiInsights(
-  data: FormData
-): Promise<{ data: AiData | null; error: string | null }> {
+  data
+) {
   try {
     const result = await recommendCrop(data);
 
@@ -26,8 +25,8 @@ export async function getAiInsights(
 }
 
 export async function getPestDiagnosis(
-  input: DiagnosePlantInput
-): Promise<{ data: DiagnosePlantOutput | null; error: string | null }> {
+  input
+) {
   try {
     const result = await diagnosePlant(input);
     if (!result) {
