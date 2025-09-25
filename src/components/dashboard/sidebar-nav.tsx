@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, LineChart, Package, Leaf, Users, CloudSun, Bug, Beaker } from 'lucide-react';
+import { Home, Leaf, CloudSun, Bug, Beaker } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 const navItems = [
@@ -10,9 +10,6 @@ const navItems = [
   { href: '/pest-diagnosis', icon: Bug, label: 'Pest Diagnosis' },
   { href: '/weather', icon: CloudSun, label: 'Weather' },
   { href: '/soil-analysis', icon: Beaker, label: 'Soil Analysis' },
-  { href: '#', icon: LineChart, label: 'Analytics' },
-  { href: '#', icon: Package, label: 'Farms', badge: 3 },
-  { href: '#', icon: Users, label: 'Team' },
 ];
 
 export function SidebarNav() {
@@ -36,9 +33,9 @@ export function SidebarNav() {
             >
               <item.icon className="h-4 w-4" />
               {item.label}
-              {item.badge && (
+              {(item as any).badge && (
                 <Badge className="ml-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sidebar-primary text-sidebar-primary-foreground">
-                  {item.badge}
+                  {(item as any).badge}
                 </Badge>
               )}
             </Link>

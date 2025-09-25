@@ -26,6 +26,7 @@ const soilTypes = {
   "Arid Soil":     { N: [10, 30],  P: [10, 30], K: [100, 150], ph: [7.0, 9.0] },
 };
 type SoilType = keyof typeof soilTypes;
+const soilTypeKeys = Object.keys(soilTypes) as SoilType[];
 
 // Simple hashing function to get a seed from a string
 const stringToSeed = (str: string) => {
@@ -48,12 +49,12 @@ const getRandomFloat = (min: number, max: number, seededRandom: () => number) =>
 
 export default function SoilAnalysisPage() {
   const [selectedState, setSelectedState] = useState(indianStates[0]);
-  const [soilType, setSoilType] = useState<SoilType>("Alluvial Soil");
+  const [selectedSoilType, setSelectedSoilType] = useState<SoilType>(soilTypeKeys[0]);
   const [soilData, setSoilData] = useState({ N: 0, P: 0, K: 0, ph: 0 });
 
   useEffect(() => {
-    // Use the state name to create a consistent seed for randomness
-    const seed = stringToSeed(selectedState);
+    // Use the state and soil type to create a consistent seed for randomness
+    const seed = stringToSeed(selectedState + selectedSoilType);
     
     // Function to generate a pseudo-random number from a seed
     let randomSeed = seed;
@@ -62,13 +63,8 @@ export default function SoilAnalysisPage() {
         return x - Math.floor(x);
     };
 
-    // Randomly select a soil type
-    const soilTypeKeys = Object.keys(soilTypes) as SoilType[];
-    const randomSoilType = soilTypeKeys[Math.floor(seededRandom() * soilTypeKeys.length)];
-    setSoilType(randomSoilType);
-
     // Generate data based on the selected soil type's ranges
-    const ranges = soilTypes[randomSoilType];
+    const ranges = soilTypes[selectedSoilType];
     const newSoilData = {
         N: getRandomInt(ranges.N[0], ranges.N[1], seededRandom),
         P: getRandomInt(ranges.P[0], ranges.P[1], seededRandom),
@@ -77,7 +73,7 @@ export default function SoilAnalysisPage() {
     };
 
     setSoilData(newSoilData);
-  }, [selectedState]); // Re-run effect only when selectedState changes
+  }, [selectedState, selectedSoilType]); // Re-run effect when state or soil type changes
 
   return (
     <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
@@ -96,7 +92,7 @@ export default function SoilAnalysisPage() {
                 Soil Analysis Data
               </CardTitle>
               <CardDescription>
-                Select a state to see a simulation of its typical soil composition.
+                Select a location and soil type to see a simulation of its typical composition.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -115,10 +111,17 @@ export default function SoilAnalysisPage() {
                   </Select>
                 </div>
                 <div>
-                   <label className="mb-2 block text-sm font-medium">Simulated Soil Type</label>
-                   <div className="h-10 flex items-center px-3 py-2 text-sm rounded-md border border-input bg-background/50 w-full md:w-[280px]">
-                        {soilType}
-                   </div>
+                   <label className="mb-2 block text-sm font-medium">Soil Type</label>
+                   <Select value={selectedSoilType} onValueChange={(value: SoilType) => setSelectedSoilType(value)}>
+                    <SelectTrigger className="w-full md:w-[280px]">
+                      <SelectValue placeholder="Select a soil type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {soilTypeKeys.map((type) => (
+                        <SelectItem key={type} value={type}>{type}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
               </div>
 
