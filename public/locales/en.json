@@ -1,43 +1,24 @@
 {
-  "sidebar": {
-    "dashboard": "Dashboard",
-    "crop_recommendation": "Crop Recommendation",
-    "pest_diagnosis": "Pest Diagnosis",
-    "weather": "Weather",
-    "soil_analysis": "Soil Analysis"
-  },
   "dashboard": {
     "title": "Dashboard",
     "quick_actions": "Quick Actions",
     "crop_recommendation": "Crop Recommendation",
-    "pest_diagnosis": "Pest Diagnosis",
-    "weather_title": "Live Weather - Maharashtra",
-    "soil_title": "Soil Snapshot - Black Soil",
-    "news_title": "Trending News for Farmers",
+    "pest_diagnosis": "Pest & Disease Diagnosis",
+    "live_weather": "Live Weather",
     "view_more": "View More",
-    "read_more": "Read More"
-  },
-  "labels": {
     "temperature": "Temperature",
     "humidity": "Humidity",
     "rainfall": "Rainfall",
+    "soil_overview": "Soil Overview",
     "nitrogen": "Nitrogen",
     "phosphorus": "Phosphorus",
     "potassium": "Potassium",
-    "ph": "Acidity"
-  },
-  "news": {
-    "item1": {
-      "title": "New Government Subsidy Announced for Drip Irrigation Systems",
-      "description": "The Ministry of Agriculture has unveiled a new scheme offering up to 75% subsidy on drip irrigation setups to promote water conservation."
-    },
-    "item2": {
-      "title": "AI-Powered Drones to Revolutionize Pest Detection in Northern India",
-      "description": "A startup from Punjab is deploying drones equipped with AI to identify pest infestations with 98% accuracy, helping farmers take timely action."
-    },
-    "item3": {
-      "title": "Market Update: Tomato and Onion Prices Expected to Rise Next Month",
-      "description": "Unseasonal rains in key growing regions are expected to impact the supply chain, leading to a potential spike in market prices for essential vegetables."
-    }
+    "ph": "pH",
+    "trending_news": "Trending News for Farmers",
+    "news1_title": "New Government Scheme to Boost Organic Farming",
+    "news1_desc": "The central government announced a new initiative to provide subsidies and technical support for farmers transitioning to organic agriculture.",
+    "news2_title": "Technology in Agriculture: Drones and AI a 'Game Changer'",
+    "news2_desc": "Experts discuss how drones for spraying and AI for crop monitoring are revolutionizing farming practices and increasing yields.",
+    "read_more": "Read More"
   }
 }

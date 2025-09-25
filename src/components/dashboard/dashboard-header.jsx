@@ -25,10 +25,12 @@ import { useAuth, useUser } from '@/firebase';
 import { LogOut, Menu } from 'lucide-react';
 import Link from 'next/link';
 import { SidebarNav } from './sidebar-nav';
+import { useTranslation } from '@/context/language-provider';
 
 export function DashboardHeader() {
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
+  const { language, setLanguage } = useTranslation();
 
   const handleSignOut = () => {
     if (auth) {
@@ -56,7 +58,7 @@ export function DashboardHeader() {
             Crop Recommendation
           </h1>
         </div>
-        <Select defaultValue="en">
+        <Select value={language} onValueChange={setLanguage}>
           <SelectTrigger className="w-[120px] shrink-0">
             <SelectValue placeholder="Language" />
           </SelectTrigger>
