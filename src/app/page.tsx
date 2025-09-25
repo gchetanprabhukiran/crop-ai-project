@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useUser } from '@/firebase';
+import { useTranslation } from '@/context/language-provider';
 
 import { SidebarNav } from '@/components/dashboard/sidebar-nav';
 import { DashboardHeader } from '@/components/dashboard/dashboard-header';
@@ -26,6 +27,7 @@ const stringToSeed = (str: string) => {
 export default function Dashboard() {
   const { user, isUserLoading } = useUser();
   const router = useRouter();
+  const { t } = useTranslation();
 
   // Weather State
   const [temperature, setTemperature] = useState(28);
@@ -78,24 +80,24 @@ export default function Dashboard() {
         <DashboardHeader />
         <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
           <div className="flex items-center">
-            <h1 className="text-lg font-semibold md:text-2xl">Dashboard</h1>
+            <h1 className="text-lg font-semibold md:text-2xl">{t('dashboard')}</h1>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {/* Quick Actions */}
             <Card className="lg:col-span-1">
               <CardHeader>
-                <CardTitle>Quick Actions</CardTitle>
+                <CardTitle>{t('quick_actions')}</CardTitle>
               </CardHeader>
               <CardContent className="grid gap-4">
                 <Link href="/crop-recommendation">
                   <Button className="w-full justify-start gap-2">
-                    <Leaf /> Crop Recommendation
+                    <Leaf /> {t('crop_recommendation')}
                   </Button>
                 </Link>
                 <Link href="/pest-diagnosis">
                   <Button className="w-full justify-start gap-2">
-                    <Bug /> Pest Diagnosis
+                    <Bug /> {t('pest_diagnosis')}
                   </Button>
                 </Link>
               </CardContent>
@@ -104,9 +106,9 @@ export default function Dashboard() {
             {/* Weather Card */}
             <Card className="lg:col-span-2">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle>Live Weather - Maharashtra</CardTitle>
+                <CardTitle>{t('live_weather')} - Maharashtra</CardTitle>
                 <Link href="/weather">
-                    <Button variant="ghost" size="sm">View More <ArrowRight className="ml-2 h-4 w-4" /></Button>
+                    <Button variant="ghost" size="sm">{t('view_more')} <ArrowRight className="ml-2 h-4 w-4" /></Button>
                 </Link>
               </CardHeader>
               <CardContent className="grid grid-cols-3 gap-4">
@@ -114,21 +116,21 @@ export default function Dashboard() {
                   <Thermometer className="h-6 w-6 text-primary" />
                   <div>
                     <div className="font-bold text-2xl">{temperature}°C</div>
-                    <div className="text-xs text-muted-foreground">Temperature</div>
+                    <div className="text-xs text-muted-foreground">{t('temperature')}</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
                   <Droplets className="h-6 w-6 text-primary" />
                   <div>
                     <div className="font-bold text-2xl">{humidity}%</div>
-                    <div className="text-xs text-muted-foreground">Humidity</div>
+                    <div className="text-xs text-muted-foreground">{t('humidity')}</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
                   <Umbrella className="h-6 w-6 text-primary" />
                   <div>
                     <div className="font-bold text-2xl">{rainfall} mm</div>
-                    <div className="text-xs text-muted-foreground">Rainfall</div>
+                    <div className="text-xs text-muted-foreground">{t('rainfall')}</div>
                   </div>
                 </div>
               </CardContent>
@@ -137,9 +139,9 @@ export default function Dashboard() {
             {/* Soil Data */}
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle>Soil Snapshot - Black Soil</CardTitle>
+                <CardTitle>{t('soil_snapshot')} - Black Soil</CardTitle>
                  <Link href="/soil-analysis">
-                    <Button variant="ghost" size="sm">View More <ArrowRight className="ml-2 h-4 w-4" /></Button>
+                    <Button variant="ghost" size="sm">{t('view_more')} <ArrowRight className="ml-2 h-4 w-4" /></Button>
                 </Link>
               </CardHeader>
               <CardContent className="grid grid-cols-2 gap-4">
@@ -147,20 +149,20 @@ export default function Dashboard() {
                   <Beaker className="h-6 w-6 text-primary" />
                   <div>
                     <div className="font-bold">N: {soilData.N} kg/ha</div>
-                    <div className="text-xs text-muted-foreground">Nitrogen</div>
+                    <div className="text-xs text-muted-foreground">{t('nitrogen')}</div>
                   </div>
                 </div>
                 <div>
                   <div className="font-bold">P: {soilData.P} kg/ha</div>
-                  <div className="text-xs text-muted-foreground">Phosphorus</div>
+                  <div className="text-xs text-muted-foreground">{t('phosphorus')}</div>
                 </div>
                 <div>
                   <div className="font-bold">K: {soilData.K} kg/ha</div>
-                  <div className="text-xs text-muted-foreground">Potassium</div>
+                  <div className="text-xs text-muted-foreground">{t('potassium')}</div>
                 </div>
                  <div>
                   <div className="font-bold">pH: {soilData.ph}</div>
-                  <div className="text-xs text-muted-foreground">Acidity</div>
+                  <div className="text-xs text-muted-foreground">{t('acidity')}</div>
                 </div>
               </CardContent>
             </Card>
@@ -168,7 +170,7 @@ export default function Dashboard() {
             {/* Farmer News */}
             <Card className="lg:col-span-2">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2"><Newspaper /> Trending News for Farmers</CardTitle>
+                <CardTitle className="flex items-center gap-2"><Newspaper /> {t('trending_news')} for Farmers</CardTitle>
               </CardHeader>
               <CardContent className="grid gap-6">
                 <div className="flex items-start gap-4">

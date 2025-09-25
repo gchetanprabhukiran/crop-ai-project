@@ -1,0 +1,17 @@
+{
+  "dashboard": "डैशबोर्ड",
+  "quick_actions": "त्वरित कार्रवाई",
+  "crop_recommendation": "फसल सिफारिश",
+  "pest_diagnosis": "कीट निदान",
+  "live_weather": "लाइव मौसम",
+  "view_more": "और देखें",
+  "temperature": "तापमान",
+  "humidity": "नमी",
+  "rainfall": "वर्षा",
+  "soil_snapshot": "मिट्टी का स्नैपशॉट",
+  "nitrogen": "नाइट्रोजन",
+  "phosphorus": "फास्फोरस",
+  "potassium": "पोटेशियम",
+  "acidity": "अम्लता",
+  "trending_news": "ट्रेंडिंग समाचार"
+}

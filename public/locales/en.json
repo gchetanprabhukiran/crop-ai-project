@@ -1,0 +1,17 @@
+{
+  "dashboard": "Dashboard",
+  "quick_actions": "Quick Actions",
+  "crop_recommendation": "Crop Recommendation",
+  "pest_diagnosis": "Pest Diagnosis",
+  "live_weather": "Live Weather",
+  "view_more": "View More",
+  "temperature": "Temperature",
+  "humidity": "Humidity",
+  "rainfall": "Rainfall",
+  "soil_snapshot": "Soil Snapshot",
+  "nitrogen": "Nitrogen",
+  "phosphorus": "Phosphorus",
+  "potassium": "Potassium",
+  "acidity": "Acidity",
+  "trending_news": "Trending News"
+}

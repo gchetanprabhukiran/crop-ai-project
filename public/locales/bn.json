@@ -1,0 +1,17 @@
+{
+  "dashboard": "ড্যাশবোর্ড",
+  "quick_actions": "দ্রুত পদক্ষেপ",
+  "crop_recommendation": "ফসল 추천",
+  "pest_diagnosis": "কীটপতঙ্গ নির্ণয়",
+  "live_weather": "লাইভ আবহাওয়া",
+  "view_more": "আরও দেখুন",
+  "temperature": "তাপমাত্রা",
+  "humidity": "আর্দ্রতা",
+  "rainfall": "বৃষ্টিপাত",
+  "soil_snapshot": "মাটির স্ন্যাপশট",
+  "nitrogen": "নাইট্রোজেন",
+  "phosphorus": "ফসফরাস",
+  "potassium": "পটাশিয়াম",
+  "acidity": "অম্লতা",
+  "trending_news": "ট্রেন্ডিং খবর"
+}
