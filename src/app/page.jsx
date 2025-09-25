@@ -35,7 +35,9 @@ export default function Dashboard() {
   // Soil State
   const [soilData, setSoilData] = useState({ N: 85, P: 45, K: 180, ph: 7.1 });
   
-  const newsImage = PlaceHolderImages.find(p => p.id === 'trending-news');
+  const newsImage1 = PlaceHolderImages.find(p => p.id === 'trending-news');
+  const newsImage2 = PlaceHolderImages.find(p => p.id === 'farm-hero');
+
 
   useEffect(() => {
     if (!isUserLoading && !user) {
@@ -172,7 +174,7 @@ export default function Dashboard() {
               </CardHeader>
               <CardContent className="grid gap-6">
                 <div className="flex items-start gap-4">
-                    {newsImage && <Image src={newsImage.imageUrl} alt={newsImage.description} width={150} height={100} className="rounded-md object-cover" data-ai-hint={newsImage.imageHint} />}
+                    {newsImage1 && <Image src={newsImage1.imageUrl} alt={newsImage1.description} width={150} height={100} className="rounded-md object-cover" data-ai-hint={newsImage1.imageHint} />}
                     <div>
                         <h3 className="font-semibold">New Government Subsidy Announced for Drip Irrigation Systems</h3>
                         <p className="text-sm text-muted-foreground mt-1">The Ministry of Agriculture has unveiled a new scheme offering up to 75% subsidy on drip irrigation setups to promote water conservation.</p>
@@ -180,7 +182,7 @@ export default function Dashboard() {
                     </div>
                 </div>
                  <div className="flex items-start gap-4">
-                    {newsImage && <Image src={newsImage.imageUrl} alt={newsImage.description} width={150} height={100} className="rounded-md object-cover" data-ai-hint="farming technology" />}
+                    {newsImage2 && <Image src={newsImage2.imageUrl} alt={newsImage2.description} width={150} height={100} className="rounded-md object-cover" data-ai-hint={newsImage2.imageHint} />}
                     <div>
                         <h3 className="font-semibold">AI-Powered Drones to Revolutionize Pest Detection in Northern India</h3>
                         <p className="text-sm text-muted-foreground mt-1">A startup from Punjab is deploying drones equipped with AI to identify pest infestations with 98% accuracy, helping farmers take timely action.</p>
