@@ -37,7 +37,6 @@ export default function Dashboard() {
   
   const newsImage1 = PlaceHolderImages.find(p => p.id === 'trending-news');
   const newsImage2 = PlaceHolderImages.find(p => p.id === 'farm-hero');
-  const newsImage3 = PlaceHolderImages.find(p => p.id === 'market-prices');
 
   useEffect(() => {
     if (!isUserLoading && !user) {
@@ -186,14 +185,6 @@ export default function Dashboard() {
                     <div>
                         <h3 className="font-semibold">Technology in Agriculture: Drones and AI a 'Game Changer'</h3>
                         <p className="text-sm text-muted-foreground mt-1">Experts discuss how drones for spraying and AI for crop monitoring are revolutionizing farming practices and increasing yields.</p>
-                         <Button variant="link" className="p-0 h-auto mt-2">Read More</Button>
-                    </div>
-                </div>
-                <div className="flex items-start gap-4">
-                    {newsImage3 && <Image src={newsImage3.imageUrl} alt={newsImage3.description} width={150} height={100} className="rounded-md object-cover" data-ai-hint={newsImage3.imageHint} />}
-                    <div>
-                        <h3 className="font-semibold">Market Watch: Tomato and Onion Prices Expected to Rise</h3>
-                        <p className="text-sm text-muted-foreground mt-1">Unseasonal rains in key growing regions are likely to impact the supply chain, leading to a potential increase in market prices for essential vegetables.</p>
                          <Button variant="link" className="p-0 h-auto mt-2">Read More</Button>
                     </div>
                 </div>
