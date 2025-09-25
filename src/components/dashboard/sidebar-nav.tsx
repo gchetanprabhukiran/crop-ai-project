@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, LineChart, Package, Leaf, Users, CloudSun, Bug } from 'lucide-react';
+import { Home, LineChart, Package, Leaf, Users, CloudSun, Bug, Beaker } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 const navItems = [
   { href: '/', icon: Home, label: 'Crop Recommendation' },
   { href: '/pest-diagnosis', icon: Bug, label: 'Pest Diagnosis' },
   { href: '/weather', icon: CloudSun, label: 'Weather' },
+  { href: '/soil-analysis', icon: Beaker, label: 'Soil Analysis' },
   { href: '#', icon: LineChart, label: 'Analytics' },
   { href: '#', icon: Package, label: 'Farms', badge: 3 },
   { href: '#', icon: Users, label: 'Team' },
