@@ -11,6 +11,12 @@
       "description": "A farmer using a tablet in a field, representing modern agriculture technology.",
       "imageUrl": "https://images.unsplash.com/photo-1622403223595-3571585olson?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYXJtZXIlMjB0YWJsZXR8ZW58MHx8fHwxNzU4NzAxMzM5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "farmer technology"
+    },
+    {
+      "id": "market-prices",
+      "description": "A bustling farmers market with fresh produce, indicating market price trends.",
+      "imageUrl": "https://images.unsplash.com/photo-1579307830948-52b2b1de956c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmYXJtJTIwbWFya2V0fGVufDB8fHx8MTc1ODcwMTQxMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "farm market"
     }
   ]
 }

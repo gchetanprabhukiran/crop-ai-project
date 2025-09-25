@@ -37,7 +37,7 @@ export default function Dashboard() {
   
   const newsImage1 = PlaceHolderImages.find(p => p.id === 'trending-news');
   const newsImage2 = PlaceHolderImages.find(p => p.id === 'farm-hero');
-
+  const newsImage3 = PlaceHolderImages.find(p => p.id === 'market-prices');
 
   useEffect(() => {
     if (!isUserLoading && !user) {
@@ -97,7 +97,7 @@ export default function Dashboard() {
                 </Link>
                 <Link href="/pest-diagnosis">
                   <Button className="w-full justify-start gap-2">
-                    <Bug /> Pest Diagnosis
+                    <Bug /> Pest & Disease Diagnosis
                   </Button>
                 </Link>
               </CardContent>
@@ -106,7 +106,7 @@ export default function Dashboard() {
             {/* Weather Card */}
             <Card className="lg:col-span-2">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle>Live Weather - Maharashtra</CardTitle>
+                <CardTitle>Live Weather</CardTitle>
                 <Link href="/weather">
                     <Button variant="ghost" size="sm">View More <ArrowRight className="ml-2 h-4 w-4" /></Button>
                 </Link>
@@ -139,7 +139,7 @@ export default function Dashboard() {
             {/* Soil Data */}
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle>Soil Snapshot - Black Soil</CardTitle>
+                <CardTitle>Soil Overview</CardTitle>
                  <Link href="/soil-analysis">
                     <Button variant="ghost" size="sm">View More <ArrowRight className="ml-2 h-4 w-4" /></Button>
                 </Link>
@@ -162,7 +162,7 @@ export default function Dashboard() {
                 </div>
                  <div>
                   <div className="font-bold">pH: {soilData.ph}</div>
-                  <div className="text-xs text-muted-foreground">Acidity</div>
+                  <div className="text-xs text-muted-foreground">pH</div>
                 </div>
               </CardContent>
             </Card>
@@ -176,16 +176,24 @@ export default function Dashboard() {
                 <div className="flex items-start gap-4">
                     {newsImage1 && <Image src={newsImage1.imageUrl} alt={newsImage1.description} width={150} height={100} className="rounded-md object-cover" data-ai-hint={newsImage1.imageHint} />}
                     <div>
-                        <h3 className="font-semibold">New Government Subsidy Announced for Drip Irrigation Systems</h3>
-                        <p className="text-sm text-muted-foreground mt-1">The Ministry of Agriculture has unveiled a new scheme offering up to 75% subsidy on drip irrigation setups to promote water conservation.</p>
+                        <h3 className="font-semibold">New Government Scheme to Boost Organic Farming</h3>
+                        <p className="text-sm text-muted-foreground mt-1">The central government announced a new initiative to provide subsidies and technical support for farmers transitioning to organic agriculture.</p>
                          <Button variant="link" className="p-0 h-auto mt-2">Read More</Button>
                     </div>
                 </div>
                  <div className="flex items-start gap-4">
                     {newsImage2 && <Image src={newsImage2.imageUrl} alt={newsImage2.description} width={150} height={100} className="rounded-md object-cover" data-ai-hint={newsImage2.imageHint} />}
                     <div>
-                        <h3 className="font-semibold">AI-Powered Drones to Revolutionize Pest Detection in Northern India</h3>
-                        <p className="text-sm text-muted-foreground mt-1">A startup from Punjab is deploying drones equipped with AI to identify pest infestations with 98% accuracy, helping farmers take timely action.</p>
+                        <h3 className="font-semibold">Technology in Agriculture: Drones and AI a 'Game Changer'</h3>
+                        <p className="text-sm text-muted-foreground mt-1">Experts discuss how drones for spraying and AI for crop monitoring are revolutionizing farming practices and increasing yields.</p>
+                         <Button variant="link" className="p-0 h-auto mt-2">Read More</Button>
+                    </div>
+                </div>
+                <div className="flex items-start gap-4">
+                    {newsImage3 && <Image src={newsImage3.imageUrl} alt={newsImage3.description} width={150} height={100} className="rounded-md object-cover" data-ai-hint={newsImage3.imageHint} />}
+                    <div>
+                        <h3 className="font-semibold">Market Watch: Tomato and Onion Prices Expected to Rise</h3>
+                        <p className="text-sm text-muted-foreground mt-1">Unseasonal rains in key growing regions are likely to impact the supply chain, leading to a potential increase in market prices for essential vegetables.</p>
                          <Button variant="link" className="p-0 h-auto mt-2">Read More</Button>
                     </div>
                 </div>
