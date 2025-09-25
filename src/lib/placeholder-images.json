@@ -5,6 +5,12 @@
       "description": "A beautiful lush green farm field under a blue sky.",
       "imageUrl": "https://images.unsplash.com/photo-1580738204555-8686f3a2db43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxncmVlbiUyMGZpZWxkfGVufDB8fHx8MTc1ODY5OTU5MHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "green field"
+    },
+    {
+      "id": "trending-news",
+      "description": "A farmer using a tablet in a field, representing modern agriculture technology.",
+      "imageUrl": "https://images.unsplash.com/photo-1622403223595-3571585olson?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYXJtZXIlMjB0YWJsZXR8ZW58MHx8fHwxNzU4NzAxMzM5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "farmer technology"
     }
   ]
 }

@@ -6,7 +6,8 @@ import { Home, Leaf, CloudSun, Bug, Beaker } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 const navItems = [
-  { href: '/', icon: Home, label: 'Crop Recommendation' },
+  { href: '/', icon: Home, label: 'Dashboard' },
+  { href: '/crop-recommendation', icon: Leaf, label: 'Crop Recommendation' },
   { href: '/pest-diagnosis', icon: Bug, label: 'Pest Diagnosis' },
   { href: '/weather', icon: CloudSun, label: 'Weather' },
   { href: '/soil-analysis', icon: Beaker, label: 'Soil Analysis' },
