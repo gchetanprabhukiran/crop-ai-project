@@ -59,7 +59,7 @@ export default function WeatherPage() {
     };
 
     updateWeatherData(); // Initial update
-    const interval = setInterval(updateWeatherData, 5000);
+    const interval = setInterval(updateWeatherData, 10000);
 
     // Clean up the interval on component unmount or when state changes
     return () => clearInterval(interval);
@@ -79,7 +79,7 @@ export default function WeatherPage() {
             <CardHeader>
               <CardTitle className="font-headline text-2xl">Live Weather Conditions</CardTitle>
               <CardDescription>
-                Select a state to see its current weather conditions. Data updates every 5 seconds.
+                Select a state to see its current weather conditions. Data updates every 10 seconds.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
