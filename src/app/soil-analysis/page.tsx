@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { DashboardHeader } from '@/components/dashboard/dashboard-header';
 import { SidebarNav } from '@/components/dashboard/sidebar-nav';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Beaker, Thermometer, Droplets, Leaf } from 'lucide-react';
+import { Beaker, Leaf } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 const indianStates = [
@@ -18,6 +18,15 @@ const indianStates = [
   "Ladakh", "Lakshadweep", "Puducherry"
 ];
 
+const soilTypes = {
+  "Alluvial Soil": { N: [80, 150], P: [20, 50], K: [150, 250], ph: [6.5, 8.0] },
+  "Black Soil":    { N: [60, 100], P: [30, 60], K: [200, 300], ph: [7.2, 8.5] },
+  "Red Soil":      { N: [20, 50],  P: [10, 30], K: [50, 100],  ph: [5.5, 7.0] },
+  "Laterite Soil": { N: [10, 40],  P: [5, 20],  K: [30, 80],   ph: [4.5, 6.2] },
+  "Arid Soil":     { N: [10, 30],  P: [10, 30], K: [100, 150], ph: [7.0, 9.0] },
+};
+type SoilType = keyof typeof soilTypes;
+
 // Simple hashing function to get a seed from a string
 const stringToSeed = (str: string) => {
   let hash = 0;
@@ -29,8 +38,17 @@ const stringToSeed = (str: string) => {
   return Math.abs(hash);
 };
 
+const getRandomInt = (min: number, max: number, seededRandom: () => number) => {
+    return Math.floor(seededRandom() * (max - min + 1)) + min;
+};
+
+const getRandomFloat = (min: number, max: number, seededRandom: () => number) => {
+    return parseFloat((seededRandom() * (max - min) + min).toFixed(2));
+}
+
 export default function SoilAnalysisPage() {
   const [selectedState, setSelectedState] = useState(indianStates[0]);
+  const [soilType, setSoilType] = useState<SoilType>("Alluvial Soil");
   const [soilData, setSoilData] = useState({ N: 0, P: 0, K: 0, ph: 0 });
 
   useEffect(() => {
@@ -43,12 +61,19 @@ export default function SoilAnalysisPage() {
         const x = Math.sin(randomSeed++) * 10000;
         return x - Math.floor(x);
     };
-    
+
+    // Randomly select a soil type
+    const soilTypeKeys = Object.keys(soilTypes) as SoilType[];
+    const randomSoilType = soilTypeKeys[Math.floor(seededRandom() * soilTypeKeys.length)];
+    setSoilType(randomSoilType);
+
+    // Generate data based on the selected soil type's ranges
+    const ranges = soilTypes[randomSoilType];
     const newSoilData = {
-        N: Math.floor(seededRandom() * 150), // N value between 0-150
-        P: Math.floor(seededRandom() * 100), // P value between 0-100
-        K: Math.floor(seededRandom() * 100), // K value between 0-100
-        ph: parseFloat((4.5 + seededRandom() * 4.5).toFixed(2)) // pH between 4.5 and 9.0
+        N: getRandomInt(ranges.N[0], ranges.N[1], seededRandom),
+        P: getRandomInt(ranges.P[0], ranges.P[1], seededRandom),
+        K: getRandomInt(ranges.K[0], ranges.K[1], seededRandom),
+        ph: getRandomFloat(ranges.ph[0], ranges.ph[1], seededRandom),
     };
 
     setSoilData(newSoilData);
@@ -71,22 +96,30 @@ export default function SoilAnalysisPage() {
                 Soil Analysis Data
               </CardTitle>
               <CardDescription>
-                Select a state to see its typical soil composition.
+                Select a state to see a simulation of its typical soil composition.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              <div>
-                <label className="mb-2 block text-sm font-medium">Location</label>
-                <Select value={selectedState} onValueChange={setSelectedState}>
-                  <SelectTrigger className="w-full md:w-[280px]">
-                    <SelectValue placeholder="Select a state" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {indianStates.map((state) => (
-                      <SelectItem key={state} value={state}>{state}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+              <div className="flex flex-wrap gap-4 items-end">
+                <div>
+                  <label className="mb-2 block text-sm font-medium">Location</label>
+                  <Select value={selectedState} onValueChange={setSelectedState}>
+                    <SelectTrigger className="w-full md:w-[280px]">
+                      <SelectValue placeholder="Select a state" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {indianStates.map((state) => (
+                        <SelectItem key={state} value={state}>{state}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                   <label className="mb-2 block text-sm font-medium">Simulated Soil Type</label>
+                   <div className="h-10 flex items-center px-3 py-2 text-sm rounded-md border border-input bg-background/50 w-full md:w-[280px]">
+                        {soilType}
+                   </div>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -135,7 +168,7 @@ export default function SoilAnalysisPage() {
                  <Card>
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium">Soil pH</CardTitle>
-                    <Thermometer className="h-4 w-4 text-muted-foreground" />
+                    <Beaker className="h-4 w-4 text-muted-foreground" />
                   </CardHeader>
                   <CardContent>
                     <div id="ph" className="text-2xl font-bold">
