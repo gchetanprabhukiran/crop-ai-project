@@ -83,7 +83,7 @@ export default function SoilAnalysisPage() {
       </aside>
       <div className="flex flex-col">
         <DashboardHeader />
-        <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
+        <main className="flex flex-1 flex-col gap-4 overflow-auto p-4 lg:gap-6 lg:p-6">
           <Card>
             <CardHeader>
               <CardTitle className="font-headline text-2xl flex items-center gap-2">

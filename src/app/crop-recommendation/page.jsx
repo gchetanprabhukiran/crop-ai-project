@@ -69,7 +69,7 @@ export default function CropRecommendationPage() {
         </aside>
         <div className="flex flex-col">
           <DashboardHeader />
-          <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
+          <main className="flex flex-1 flex-col gap-4 overflow-auto p-4 lg:gap-6 lg:p-6">
             <div id="yield-form">
               <YieldForm onSubmit={handleFormSubmit} isPending={isPending} />
             </div>
