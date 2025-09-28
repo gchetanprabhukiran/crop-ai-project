@@ -19,6 +19,11 @@ export const RecommendCropOutputSchema = z.object({
   reasoning: z
     .string()
     .describe('A detailed explanation for why this crop is recommended, considering all the input factors.'),
+  fertilizerRecommendations: z.array(z.object({
+    name: z.string().describe('The name of the recommended fertilizer (e.g., Urea, DAP, Muriate of Potash).'),
+    reason: z.string().describe('A brief explanation of why this fertilizer is recommended for the given crop and soil conditions.'),
+    productUrl: z.string().url().describe('A placeholder URL to a product page for purchasing the fertilizer. Use "https://example.com/fertilizer" as a placeholder.'),
+  })).describe('A list of 2-3 recommended fertilizers for the suggested crop.'),
 });
 export type AiData = z.infer<typeof RecommendCropOutputSchema>;
 export type FormData = RecommendCropInput;
