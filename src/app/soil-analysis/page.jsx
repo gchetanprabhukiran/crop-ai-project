@@ -184,6 +184,37 @@ export default function SoilAnalysisPage() {
               </div>
             </CardContent>
           </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="font-headline text-2xl flex items-center gap-2">
+                Common Fertilizer Information
+              </CardTitle>
+              <CardDescription>
+                Understand which fertilizers supply key nutrients for your soil.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-4 text-sm text-muted-foreground">
+                <li className="flex items-start gap-4">
+                  <strong className="w-40 font-semibold text-foreground">Urea</strong>
+                  <span>Primarily provides <strong className="text-primary">Nitrogen (N)</strong>. It's one of the most concentrated nitrogenous fertilizers.</span>
+                </li>
+                <li className="flex items-start gap-4">
+                  <strong className="w-40 font-semibold text-foreground">Diammonium Phosphate (DAP)</strong>
+                  <span>A source of both <strong className="text-primary">Phosphorus (P)</strong> and <strong className="text-primary">Nitrogen (N)</strong>.</span>
+                </li>
+                <li className="flex items-start gap-4">
+                  <strong className="w-40 font-semibold text-foreground">Muriate of Potash (MOP)</strong>
+                  <span>The most common source of <strong className="text-primary">Potassium (K)</strong> for agriculture.</span>
+                </li>
+                <li className="flex items-start gap-4">
+                  <strong className="w-40 font-semibold text-foreground">Single Superphosphate (SSP)</strong>
+                  <span>Provides <strong className="text-primary">Phosphorus (P)</strong> and also contains valuable secondary nutrients like sulphur and calcium.</span>
+                </li>
+              </ul>
+            </CardContent>
+          </Card>
         </main>
       </div>
     </div>
